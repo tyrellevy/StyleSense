@@ -1,5 +1,6 @@
 # Style Sense – Operations Intelligence
 
+
 An interactive dashboard for **Style Express**, a fictional e-commerce fashion retailer. It shows how AI can turn customer complaints into operational intelligence:
 
 **Customer Complaint → AI Analysis → Pattern Detection → Root-Cause Identification → Recommended Action → Human Approval**
