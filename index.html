@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Style Sense – Operations Intelligence | Style Express</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f9d8f%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-size=%2214%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ESS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SS</div>
+        <div>
+          <div class="brand-name">Style Sense</div>
+          <div class="brand-sub">Operations Intelligence</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#overview" data-view="overview" class="active"><span class="ico">◧</span>Overview</a>
+        <a href="#complaints" data-view="complaints"><span class="ico">✉</span>Complaints &amp; AI<span class="badge" id="navNew"></span></a>
+        <a href="#alerts" data-view="alerts"><span class="ico">⚠</span>Root-Cause Alerts<span class="badge warn" id="navAlerts"></span></a>
+        <a href="#actions" data-view="actions"><span class="ico">✓</span>Recommended Actions<span class="badge" id="navPending"></span></a>
+        <a href="#governance" data-view="governance"><span class="ico">⛨</span>Governance</a>
+        <a href="#analytics" data-view="analytics"><span class="ico">▤</span>Performance</a>
+        <a href="#pilot" data-view="pilot"><span class="ico">◷</span>90-Day Pilot</a>
+        <a href="#audit" data-view="audit"><span class="ico">☰</span>Audit Trail</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="muted-sm">Signed in as</div>
+        <select id="managerSelect" aria-label="Current manager">
+          <option value="Sarah Mitchell|Head of Operations">Sarah Mitchell · Head of Operations</option>
+          <option value="David Chen|Merchandising Manager">David Chen · Merchandising</option>
+          <option value="Laura Evans|Supply Chain Manager">Laura Evans · Supply Chain</option>
+          <option value="Tom Reid|Customer Service Manager">Tom Reid · Customer Service</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="resetDemo" title="Restore the original demo data">↺ Reset demo data</button>
+      </div>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Operations Overview</h1>
+          <div class="sub">Style Express · Customer feedback → operational intelligence</div>
+        </div>
+        <div class="topbar-right">
+          <span class="pill pill-teal">● Live pilot · Day <b id="pilotDay">88</b> of 90</span>
+          <span class="pill" id="clock"></span>
+        </div>
+      </header>
+
+      <!-- Process pipeline (always visible) -->
+      <section class="pipeline" id="pipeline" aria-label="Process flow">
+        <div class="step" data-step="0"><span class="n">1</span>Customer Complaint</div>
+        <div class="step" data-step="1"><span class="n">2</span>AI Analysis</div>
+        <div class="step" data-step="2"><span class="n">3</span>Pattern Detection</div>
+        <div class="step" data-step="3"><span class="n">4</span>Root-Cause Identification</div>
+        <div class="step" data-step="4"><span class="n">5</span>Recommended Action</div>
+        <div class="step" data-step="5"><span class="n">6</span>Human Approval</div>
+      </section>
+
+      <!-- ===== Overview ===== -->
+      <section class="view active" id="view-overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid g-2-1">
+          <div class="card">
+            <div class="card-head"><h2>Root-Cause Alert Centre</h2><a href="#alerts" class="link">View all →</a></div>
+            <div id="overviewAlerts"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Latest Complaints</h2><a href="#complaints" class="link">Open feed →</a></div>
+            <div id="overviewFeed" class="feed compact"></div>
+          </div>
+        </div>
+        <div class="grid g-1-1">
+          <div class="card">
+            <div class="card-head"><h2>Awaiting Your Decision</h2><a href="#actions" class="link">All actions →</a></div>
+            <div id="overviewActions"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Recent Audit Activity</h2><a href="#audit" class="link">Full trail →</a></div>
+            <div id="overviewAudit"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Complaints & AI ===== -->
+      <section class="view" id="view-complaints">
+        <div class="grid g-1-1">
+          <div class="card">
+            <div class="card-head"><h2>Submit a Customer Complaint</h2></div>
+            <div class="samples">
+              <span class="muted-sm">Quick-fill a sample:</span>
+              <button class="chip" data-sample="sizing">Jacket shoulder fit</button>
+              <button class="chip" data-sample="delay">Hub South delay</button>
+              <button class="chip" data-sample="comp">Compensation request</button>
+              <button class="chip" data-sample="quality">Colour mismatch</button>
+            </div>
+            <form id="complaintForm" class="form">
+              <div class="row">
+                <label>Channel
+                  <select name="channel" required>
+                    <option>Email</option><option>Chat</option><option>Return form</option>
+                  </select>
+                </label>
+                <label>Order ID <span class="opt">(optional)</span>
+                  <input name="orderId" placeholder="e.g. SE-100712" />
+                </label>
+              </div>
+              <label>Customer name
+                <input name="customer" placeholder="Customer name" required />
+              </label>
+              <label>Complaint message
+                <textarea name="text" rows="5" placeholder="Paste or type the customer's message…" required></textarea>
+              </label>
+              <div class="form-actions">
+                <label class="check"><input type="checkbox" name="autoAnalyse" checked /> Analyse with AI on submit</label>
+                <button type="submit" class="btn btn-primary">Submit complaint</button>
+              </div>
+            </form>
+          </div>
+          <div class="card ai-card">
+            <div class="card-head"><h2><span class="ai-dot"></span>AI Analysis Panel</h2><span class="muted-sm" id="aiFor"></span></div>
+            <div id="aiPanel" class="ai-panel">
+              <div class="empty">Select a complaint from the feed and click <b>Analyse</b>, or submit a new complaint.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Customer Complaint Feed</h2>
+            <div class="filters">
+              <select id="feedChannel"><option value="">All channels</option><option>Email</option><option>Chat</option><option>Return form</option></select>
+              <select id="feedStatus"><option value="">All statuses</option><option value="new">Not analysed</option><option value="analysed">Analysed</option></select>
+              <button class="btn btn-sm btn-outline" id="analyseAll">Analyse all new</button>
+            </div>
+          </div>
+          <div id="feed" class="feed"></div>
+        </div>
+      </section>
+
+      <!-- ===== Alerts ===== -->
+      <section class="view" id="view-alerts">
+        <div id="alertsList"></div>
+      </section>
+
+      <!-- ===== Actions ===== -->
+      <section class="view" id="view-actions">
+        <div class="tabs" id="actionTabs">
+          <button class="tab active" data-filter="Pending">Pending</button>
+          <button class="tab" data-filter="Approved">Approved</button>
+          <button class="tab" data-filter="Rejected">Rejected</button>
+          <button class="tab" data-filter="">All</button>
+        </div>
+        <div id="actionsList"></div>
+      </section>
+
+      <!-- ===== Governance ===== -->
+      <section class="view" id="view-governance">
+        <div class="card intro">
+          <h2>Four-Tier Governance Model</h2>
+          <p>Every AI output is assigned a tier. The higher the tier, the more human control is required. Sensitive decisions such as <b>customer compensation</b> are Tier 4: the AI can surface context, but only a named manager can decide.</p>
+        </div>
+        <div class="tiers" id="tiers"></div>
+        <div class="card">
+          <div class="card-head"><h2>Decisions by Tier (this session)</h2></div>
+          <div id="tierStats" class="tier-stats"></div>
+        </div>
+      </section>
+
+      <!-- ===== Analytics ===== -->
+      <section class="view" id="view-analytics">
+        <div class="kpis small" id="analyticsKpis"></div>
+        <div class="grid g-1-1">
+          <div class="card"><div class="card-head"><h2>Complaint Rate per 1,000 Orders</h2><span class="muted-sm">Weekly · dashed = pre-pilot baseline</span></div><div id="chartComplaints" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Product Return Rate</h2><span class="muted-sm">Weekly % · dashed = baseline</span></div><div id="chartReturns" class="chart"></div></div>
+        </div>
+        <div class="grid g-1-1">
+          <div class="card"><div class="card-head"><h2>Time from First Complaint to Decision</h2><span class="muted-sm">Days</span></div><div id="chartDecision" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Recommendation Acceptance</h2><span class="muted-sm">Pilot to date, incl. this session</span></div><div id="chartAcceptance" class="chart"></div></div>
+        </div>
+        <div class="card"><div class="card-head"><h2>Return Rate by SKU vs Category Average</h2><span class="muted-sm">Last 30 days</span></div><div id="chartSku" class="chart"></div></div>
+      </section>
+
+      <!-- ===== Pilot ===== -->
+      <section class="view" id="view-pilot">
+        <div class="card">
+          <div class="card-head"><h2>90-Day Pilot Overview</h2><span class="muted-sm" id="pilotDates"></span></div>
+          <div class="progress-wrap"><div class="progress"><div class="bar" id="pilotBar"></div></div><span id="pilotPct"></span></div>
+          <div class="phases" id="phases"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>Success Criteria</h2><span class="muted-sm">Baseline vs target vs current</span></div>
+          <table class="table" id="pilotTable"></table>
+        </div>
+        <div class="grid g-1-1">
+          <div class="card">
+            <div class="card-head"><h2>Pilot Scope</h2></div>
+            <ul class="list">
+              <li><b>Channels:</b> customer emails, live chat, online return forms</li>
+              <li><b>Data joined:</b> orders, products &amp; SKUs, sizing tech-packs, hub &amp; carrier tracking</li>
+              <li><b>Departments:</b> Merchandising, Supply Chain, Customer Service, E-commerce</li>
+              <li><b>Volume:</b> ~4,200 complaints analysed across ~410,000 orders</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2>Headline Outcomes</h2></div>
+            <ul class="list">
+              <li>Sizing anomaly on <b>SKU-4092</b> found in under 48 hours, against an estimated 3 weeks manually</li>
+              <li><b>Hub South</b> bottleneck linked to capacity rather than carrier failure</li>
+              <li>Decision time cut from <b>9.5 days</b> to <b>1.8 days</b></li>
+              <li><b>100%</b> of compensation decisions made by humans</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Audit ===== -->
+      <section class="view" id="view-audit">
+        <div class="card">
+          <div class="card-head">
+            <h2>Manager Audit Trail</h2>
+            <div class="filters">
+              <select id="auditActor"><option value="">All actors</option><option value="human">Humans only</option><option value="system">AI only</option></select>
+              <select id="auditTier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option></select>
+              <button class="btn btn-sm btn-outline" id="exportAudit">Export CSV</button>
+            </div>
+          </div>
+          <table class="table" id="auditTable"></table>
+        </div>
+      </section>
+
+      <footer class="foot">Style Sense is a demonstration prototype. All customers, orders and figures are illustrative. Data is stored in this browser's localStorage.</footer>
+    </main>
+  </div>
+
+  <!-- Decision modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
