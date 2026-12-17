@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Style Sense – Operations Intelligence | Style Express</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f9d8f%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-size=%2214%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22%3ESS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -21,12 +24,12 @@
       <nav class="nav" id="nav">
         <a href="#overview" data-view="overview" class="active"><span class="ico">◧</span>Overview</a>
         <a href="#complaints" data-view="complaints"><span class="ico">✉</span>Complaints &amp; AI<span class="badge" id="navNew"></span></a>
-        <a href="#alerts" data-view="alerts"><span class="ico">⚠</span>Root-Cause Alerts<span class="badge warn" id="navAlerts"></span></a>
-        <a href="#actions" data-view="actions"><span class="ico">✓</span>Recommended Actions<span class="badge" id="navPending"></span></a>
+        <a href="#alerts" data-view="alerts"><span class="ico">⚠</span>Root-cause alerts<span class="badge warn" id="navAlerts"></span></a>
+        <a href="#actions" data-view="actions"><span class="ico">✓</span>Actions<span class="badge" id="navPending"></span></a>
         <a href="#governance" data-view="governance"><span class="ico">⛨</span>Governance</a>
         <a href="#analytics" data-view="analytics"><span class="ico">▤</span>Performance</a>
-        <a href="#pilot" data-view="pilot"><span class="ico">◷</span>90-Day Pilot</a>
-        <a href="#audit" data-view="audit"><span class="ico">☰</span>Audit Trail</a>
+        <a href="#pilot" data-view="pilot"><span class="ico">◷</span>90-day pilot</a>
+        <a href="#audit" data-view="audit"><span class="ico">☰</span>Audit trail</a>
       </nav>
       <div class="sidebar-foot">
         <div class="muted-sm">Signed in as</div>
@@ -45,7 +48,7 @@
       <header class="topbar">
         <div>
           <h1 id="viewTitle">Operations Overview</h1>
-          <div class="sub">Style Express · Customer feedback → operational intelligence</div>
+          <div class="sub">Style Express turns customer feedback into operational decisions</div>
         </div>
         <div class="topbar-right">
           <span class="pill pill-teal">● Live pilot · Day <b id="pilotDay">88</b> of 90</span>
@@ -55,46 +58,49 @@
 
       <!-- Process pipeline (always visible) -->
       <section class="pipeline" id="pipeline" aria-label="Process flow">
-        <div class="step" data-step="0"><span class="n">1</span>Customer Complaint</div>
-        <div class="step" data-step="1"><span class="n">2</span>AI Analysis</div>
-        <div class="step" data-step="2"><span class="n">3</span>Pattern Detection</div>
-        <div class="step" data-step="3"><span class="n">4</span>Root-Cause Identification</div>
-        <div class="step" data-step="4"><span class="n">5</span>Recommended Action</div>
-        <div class="step" data-step="5"><span class="n">6</span>Human Approval</div>
+        <div class="step" data-step="0"><span class="n">1</span>Customer complaint</div>
+        <div class="step" data-step="1"><span class="n">2</span>AI analysis</div>
+        <div class="step" data-step="2"><span class="n">3</span>Pattern detection</div>
+        <div class="step" data-step="3"><span class="n">4</span>Root-cause identification</div>
+        <div class="step" data-step="4"><span class="n">5</span>Recommended action</div>
+        <div class="step" data-step="5"><span class="n">6</span>Human approval</div>
       </section>
 
       <!-- ===== Overview ===== -->
       <section class="view active" id="view-overview">
         <div class="kpis" id="kpis"></div>
-        <div class="grid g-2-1">
-          <div class="card">
-            <div class="card-head"><h2>Root-Cause Alert Centre</h2><a href="#alerts" class="link">View all →</a></div>
-            <div id="overviewAlerts"></div>
+        <div class="overview-layout">
+          <div class="col-stack">
+            <div class="card">
+              <div class="card-head"><h2>Root-cause alert centre</h2><a href="#alerts" class="link">View all alerts</a></div>
+              <div id="overviewAlerts"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Awaiting your decision</h2><a href="#actions" class="link">All actions</a></div>
+              <div id="overviewActions"></div>
+            </div>
           </div>
-          <div class="card">
-            <div class="card-head"><h2>Latest Complaints</h2><a href="#complaints" class="link">Open feed →</a></div>
-            <div id="overviewFeed" class="feed compact"></div>
-          </div>
-        </div>
-        <div class="grid g-1-1">
-          <div class="card">
-            <div class="card-head"><h2>Awaiting Your Decision</h2><a href="#actions" class="link">All actions →</a></div>
-            <div id="overviewActions"></div>
-          </div>
-          <div class="card">
-            <div class="card-head"><h2>Recent Audit Activity</h2><a href="#audit" class="link">Full trail →</a></div>
-            <div id="overviewAudit"></div>
+          <div class="col-stack">
+            <div class="card">
+              <div class="card-head"><h2>Latest complaints</h2><a href="#complaints" class="link">Open feed</a></div>
+              <div id="overviewFeed" class="feed compact"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>Recent audit activity</h2><a href="#audit" class="link">Full audit trail</a></div>
+              <div id="overviewAudit"></div>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ===== Complaints & AI ===== -->
       <section class="view" id="view-complaints">
-        <div class="grid g-1-1">
-          <div class="card">
-            <div class="card-head"><h2>Submit a Customer Complaint</h2></div>
+        <div class="complaints-layout">
+          <div class="col-main">
+            <div class="card">
+            <div class="card-head"><h2>Submit a customer complaint</h2></div>
             <div class="samples">
-              <span class="muted-sm">Quick-fill a sample:</span>
+              <span class="muted-sm">Try a sample:</span>
               <button class="chip" data-sample="sizing">Jacket shoulder fit</button>
               <button class="chip" data-sample="delay">Hub South delay</button>
               <button class="chip" data-sample="comp">Compensation request</button>
@@ -107,7 +113,7 @@
                     <option>Email</option><option>Chat</option><option>Return form</option>
                   </select>
                 </label>
-                <label>Order ID <span class="opt">(optional)</span>
+                <label><span>Order ID <span class="opt">optional</span></span>
                   <input name="orderId" placeholder="e.g. SE-100712" />
                 </label>
               </div>
@@ -123,16 +129,9 @@
               </div>
             </form>
           </div>
-          <div class="card ai-card">
-            <div class="card-head"><h2><span class="ai-dot"></span>AI Analysis Panel</h2><span class="muted-sm" id="aiFor"></span></div>
-            <div id="aiPanel" class="ai-panel">
-              <div class="empty">Select a complaint from the feed and click <b>Analyse</b>, or submit a new complaint.</div>
-            </div>
-          </div>
-        </div>
-        <div class="card">
+            <div class="card">
           <div class="card-head">
-            <h2>Customer Complaint Feed</h2>
+            <h2>Complaint feed</h2>
             <div class="filters">
               <select id="feedChannel"><option value="">All channels</option><option>Email</option><option>Chat</option><option>Return form</option></select>
               <select id="feedStatus"><option value="">All statuses</option><option value="new">Not analysed</option><option value="analysed">Analysed</option></select>
@@ -140,6 +139,16 @@
             </div>
           </div>
           <div id="feed" class="feed"></div>
+        </div>
+          </div>
+          <div class="col-side">
+            <div class="card ai-card">
+            <div class="card-head"><h2><span class="ai-dot"></span>AI analysis</h2><span class="muted-sm" id="aiFor"></span></div>
+            <div id="aiPanel" class="ai-panel">
+              <div class="empty">Select a complaint from the feed and click <b>Analyse</b>, or submit a new complaint.</div>
+            </div>
+          </div>
+          </div>
         </div>
       </section>
 
@@ -162,12 +171,12 @@
       <!-- ===== Governance ===== -->
       <section class="view" id="view-governance">
         <div class="card intro">
-          <h2>Four-Tier Governance Model</h2>
+          <h2>Four-tier governance model</h2>
           <p>Every AI output is assigned a tier. The higher the tier, the more human control is required. Sensitive decisions such as <b>customer compensation</b> are Tier 4: the AI can surface context, but only a named manager can decide.</p>
         </div>
         <div class="tiers" id="tiers"></div>
         <div class="card">
-          <div class="card-head"><h2>Decisions by Tier (this session)</h2></div>
+          <div class="card-head"><h2>Decisions by tier</h2></div>
           <div id="tierStats" class="tier-stats"></div>
         </div>
       </section>
@@ -176,30 +185,30 @@
       <section class="view" id="view-analytics">
         <div class="kpis small" id="analyticsKpis"></div>
         <div class="grid g-1-1">
-          <div class="card"><div class="card-head"><h2>Complaint Rate per 1,000 Orders</h2><span class="muted-sm">Weekly · dashed = pre-pilot baseline</span></div><div id="chartComplaints" class="chart"></div></div>
-          <div class="card"><div class="card-head"><h2>Product Return Rate</h2><span class="muted-sm">Weekly % · dashed = baseline</span></div><div id="chartReturns" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Complaint rate per 1,000 orders</h2><span class="muted-sm">Weekly, dashed line is the pre-pilot baseline</span></div><div id="chartComplaints" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Product return rate</h2><span class="muted-sm">Weekly %, dashed line is the baseline</span></div><div id="chartReturns" class="chart"></div></div>
         </div>
         <div class="grid g-1-1">
-          <div class="card"><div class="card-head"><h2>Time from First Complaint to Decision</h2><span class="muted-sm">Days</span></div><div id="chartDecision" class="chart"></div></div>
-          <div class="card"><div class="card-head"><h2>Recommendation Acceptance</h2><span class="muted-sm">Pilot to date, incl. this session</span></div><div id="chartAcceptance" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Time from first complaint to decision</h2><span class="muted-sm">Days</span></div><div id="chartDecision" class="chart"></div></div>
+          <div class="card"><div class="card-head"><h2>Recommendation acceptance</h2><span class="muted-sm">Pilot to date, including this session</span></div><div id="chartAcceptance" class="chart"></div></div>
         </div>
-        <div class="card"><div class="card-head"><h2>Return Rate by SKU vs Category Average</h2><span class="muted-sm">Last 30 days</span></div><div id="chartSku" class="chart"></div></div>
+        <div class="card"><div class="card-head"><h2>Return rate by SKU against category average</h2><span class="muted-sm">Last 30 days</span></div><div id="chartSku" class="chart"></div></div>
       </section>
 
       <!-- ===== Pilot ===== -->
       <section class="view" id="view-pilot">
         <div class="card">
-          <div class="card-head"><h2>90-Day Pilot Overview</h2><span class="muted-sm" id="pilotDates"></span></div>
+          <div class="card-head"><h2>90-day pilot</h2><span class="muted-sm" id="pilotDates"></span></div>
           <div class="progress-wrap"><div class="progress"><div class="bar" id="pilotBar"></div></div><span id="pilotPct"></span></div>
           <div class="phases" id="phases"></div>
         </div>
         <div class="card">
-          <div class="card-head"><h2>Success Criteria</h2><span class="muted-sm">Baseline vs target vs current</span></div>
+          <div class="card-head"><h2>Success criteria</h2></div>
           <table class="table" id="pilotTable"></table>
         </div>
         <div class="grid g-1-1">
           <div class="card">
-            <div class="card-head"><h2>Pilot Scope</h2></div>
+            <div class="card-head"><h2>Pilot scope</h2></div>
             <ul class="list">
               <li><b>Channels:</b> customer emails, live chat, online return forms</li>
               <li><b>Data joined:</b> orders, products &amp; SKUs, sizing tech-packs, hub &amp; carrier tracking</li>
@@ -208,7 +217,7 @@
             </ul>
           </div>
           <div class="card">
-            <div class="card-head"><h2>Headline Outcomes</h2></div>
+            <div class="card-head"><h2>Headline outcomes</h2></div>
             <ul class="list">
               <li>Sizing anomaly on <b>SKU-4092</b> found in under 48 hours, against an estimated 3 weeks manually</li>
               <li><b>Hub South</b> bottleneck linked to capacity rather than carrier failure</li>
@@ -223,7 +232,7 @@
       <section class="view" id="view-audit">
         <div class="card">
           <div class="card-head">
-            <h2>Manager Audit Trail</h2>
+            <h2>Manager audit trail</h2>
             <div class="filters">
               <select id="auditActor"><option value="">All actors</option><option value="human">Humans only</option><option value="system">AI only</option></select>
               <select id="auditTier"><option value="">All tiers</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option><option value="4">Tier 4</option></select>

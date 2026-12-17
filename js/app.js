@@ -66,14 +66,14 @@
 
   /* =================== Routing =================== */
   const VIEWS = {
-    overview: { title: "Operations Overview", step: -1 },
-    complaints: { title: "Complaints & AI Analysis", step: 1 },
-    alerts: { title: "Root-Cause Alert Centre", step: 3 },
-    actions: { title: "Recommended Actions", step: 5 },
-    governance: { title: "Four-Tier Governance", step: 5 },
-    analytics: { title: "Performance Analytics", step: -1 },
-    pilot: { title: "90-Day Pilot Overview", step: -1 },
-    audit: { title: "Manager Audit Trail", step: 5 },
+    overview: { title: "Operations overview", step: -1 },
+    complaints: { title: "Complaints and AI analysis", step: 1 },
+    alerts: { title: "Root-cause alerts", step: 3 },
+    actions: { title: "Recommended actions", step: 5 },
+    governance: { title: "Governance", step: 5 },
+    analytics: { title: "Performance", step: -1 },
+    pilot: { title: "90-day pilot", step: -1 },
+    audit: { title: "Audit trail", step: 5 },
   };
   let currentView = "overview";
 
@@ -123,7 +123,7 @@
   }
 
   function kpiCard(label, value, delta, good, sub, icon) {
-    return `<div class="kpi"><div class="kpi-top"><span class="kpi-label">${label}</span><span class="kpi-ico">${icon || ""}</span></div>
+    return `<div class="kpi"><div class="kpi-top"><span class="kpi-label">${label}</span></div>
       <div class="kpi-value">${value}</div>
       <div class="kpi-foot">${delta ? `<span class="delta ${good ? "good" : "bad"}">${delta}</span>` : ""}<span class="muted-sm">${sub || ""}</span></div></div>`;
   }
@@ -138,17 +138,17 @@
     const last = (arr) => arr[arr.length - 1];
     $("#kpis").innerHTML = [
       kpiCard("Complaint rate", last(a.complaintRate) + "<small>/1k orders</small>", "▼ " + Math.round((1 - last(a.complaintRate) / a.complaintBaseline) * 100) + "%", true, "vs pre-pilot baseline", "✉"),
-      kpiCard("Product return rate", last(a.returnRate) + "<small>%</small>", "▼ " + (a.returnBaseline - last(a.returnRate)).toFixed(1) + " pts", true, "vs " + a.returnBaseline + "% baseline", "↩"),
-      kpiCard("Avg decision time", a.decisionTimeAfter + "<small> days</small>", "▼ " + Math.round((1 - a.decisionTimeAfter / a.decisionTimeBefore) * 100) + "%", true, "was " + a.decisionTimeBefore + " days", "◷"),
-      kpiCard("Recommendation acceptance", pct(acc.rate), "", true, (acc.approved + acc.modified) + " of " + (acc.approved + acc.rejected + acc.modified) + " accepted", "✓"),
-      kpiCard("Active root-cause alerts", openP.length, openP.some((p) => p.severity === "Critical") ? "1 critical" : "", false, "patterns open", "⚠"),
-      kpiCard("Awaiting human decision", humanPending, "", true, "Tier 3–4 · " + analysed + "/" + d.complaints.length + " complaints AI-analysed", "⛨"),
+      kpiCard("Return rate", last(a.returnRate) + "<small>%</small>", "▼ " + (a.returnBaseline - last(a.returnRate)).toFixed(1) + " pts", true, "vs " + a.returnBaseline + "% baseline", "↩"),
+      kpiCard("Decision time", a.decisionTimeAfter + "<small> days</small>", "▼ " + Math.round((1 - a.decisionTimeAfter / a.decisionTimeBefore) * 100) + "%", true, "was " + a.decisionTimeBefore + " days", "◷"),
+      kpiCard("Acceptance rate", pct(acc.rate), "", true, (acc.approved + acc.modified) + " of " + (acc.approved + acc.rejected + acc.modified) + " accepted", "✓"),
+      kpiCard("Open alerts", openP.length, openP.some((p) => p.severity === "Critical") ? "1 critical" : "", false, "patterns open", "⚠"),
+      kpiCard("Awaiting decision", humanPending, "", true, "Tier 3 and 4 actions", "⛨"),
     ].join("");
 
     $("#overviewAlerts").innerHTML = openP.length ? openP.map((p) => alertMini(p, d)).join("") : `<div class="empty">No open alerts. 🎉</div>`;
-    $("#overviewFeed").innerHTML = d.complaints.slice().sort((x, y) => y.received.localeCompare(x.received)).slice(0, 5).map((c) => feedItem(c, true)).join("");
+    $("#overviewFeed").innerHTML = d.complaints.slice().sort((x, y) => y.received.localeCompare(x.received)).slice(0, 4).map((c) => feedItem(c, true)).join("");
     $("#overviewActions").innerHTML = pending.length ? pending.slice(0, 3).map((r) => recCard(r, d, true)).join("") : `<div class="empty">Nothing awaiting a decision.</div>`;
-    $("#overviewAudit").innerHTML = auditMini(d.audit.slice(-6).reverse());
+    $("#overviewAudit").innerHTML = auditMini(d.audit.slice(-4).reverse());
   }
 
   function alertMini(p, d) {
@@ -270,7 +270,7 @@
     const gov = e.compensationRequested
       ? `<div class="gov-block t4">⛨ <b>Tier 4 · Human-only.</b> Compensation was requested. The AI will not propose or issue compensation; a Customer Service manager must decide.</div>`
       : `<div class="gov-block">✓ Classification and linking ran automatically under <b>Tier 1</b>. Any operational change goes to a manager for approval (Tier 3).</div>`;
-    stages.push({ step: 4, title: "Recommended action & governance", html: recHtml + gov + `<div class="panel-links">${pattern ? `<a class="btn btn-sm btn-outline" href="#alerts/${pattern.id}">View pattern →</a>` : ""}${recs.length ? `<a class="btn btn-sm btn-primary" href="#actions">Review actions →</a>` : ""}</div>` });
+    stages.push({ step: 4, title: "Recommended action & governance", html: recHtml + gov + `<div class="panel-links">${pattern ? `<a class="btn btn-sm btn-outline" href="#alerts/${pattern.id}">View pattern</a>` : ""}${recs.length ? `<a class="btn btn-sm btn-primary" href="#actions">Review actions</a>` : ""}</div>` });
 
     const head = `<div class="ai-quote"><span class="muted-sm">${esc(c.channel)} · ${fmtDate(c.received)}</span><p>“${esc(c.text)}”</p></div>`;
     if (!animate) {
@@ -322,7 +322,7 @@
           <div><h3>Linked complaints</h3><ul class="linked">${comps.map((c) => `<li><a href="#complaints" data-open="${c.id}"><b>${c.id}</b> ${esc(c.customer)} · <span class="muted-sm">${esc(c.channel)}</span></a><div class="muted-sm">${esc(c.text.slice(0, 90))}…</div></li>`).join("")}</ul>
             <div class="chips">${p.dataSources.map((s) => `<span class="chip-s">${esc(s)}</span>`).join("")}</div></div>
           <div><h3>Recommended actions</h3>${recs.map((r) => `<div class="rec-mini">${tierBadge(r.tier)} <b>${esc(r.title)}</b> <span class="status st-${r.status.toLowerCase()}">${r.status}</span>${r.decidedBy ? `<div class="muted-sm">${r.status} by ${esc(r.decidedBy)} · ${ago(r.decidedAt)}</div>` : ""}</div>`).join("") || `<div class="muted-sm">None yet.</div>`}
-            <div class="panel-links"><a class="btn btn-sm btn-primary" href="#actions">Go to approvals →</a>${p.status === "Open" ? `<button class="btn btn-sm btn-ghost" data-resolve="${p.id}">Mark as monitoring</button>` : ""}</div></div>
+            <div class="panel-links"><a class="btn btn-sm btn-primary" href="#actions">Go to approvals</a>${p.status === "Open" ? `<button class="btn btn-sm btn-ghost" data-resolve="${p.id}">Mark as monitoring</button>` : ""}</div></div>
         </div>
       </div>`;
     }).join("") || `<div class="card empty">No patterns detected.</div>`;
